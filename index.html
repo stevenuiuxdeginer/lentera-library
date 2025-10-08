@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lentera Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-icons {
+            font-family: 'Material Icons';
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-full">
+    <!-- Header -->
+    <header class="bg-blue-500 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <span class="material-icons text-3xl">local_library</span>
+                    <h1 class="text-2xl font-bold">Lentera Library</h1>
+                </div>
+                <div class="text-sm opacity-90">
+                    Sistem Manajemen Perpustakaan
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4">
+            <div class="flex space-x-8">
+                <button onclick="showSection('dashboard')" class="nav-btn py-4 px-2 border-b-2 border-blue-500 text-blue-600 font-medium">
+                    <span class="material-icons text-sm mr-1">dashboard</span>
+                    Dashboard
+                </button>
+                <button onclick="showSection('peminjaman')" class="nav-btn py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    <span class="material-icons text-sm mr-1">add_circle</span>
+                    Peminjaman
+                </button>
+                <button onclick="showSection('pengembalian')" class="nav-btn py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    <span class="material-icons text-sm mr-1">assignment_return</span>
+                    Pengembalian
+                </button>
+                <button onclick="showSection('riwayat')" class="nav-btn py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    <span class="material-icons text-sm mr-1">history</span>
+                    Riwayat
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section">
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-md p-6 cursor-pointer hover:shadow-lg transition-shadow transform hover:scale-105" onclick="showStatisticDetail('total')">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-blue-100 text-blue-600 mr-4">
+                            <span class="material-icons">library_books</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-600">Total Peminjaman</p>
+                            <p class="text-2xl font-bold text-gray-900" id="totalPeminjaman">0</p>
+                        </div>
+                        <div class="text-blue-400">
+                            <span class="material-icons">chevron_right</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 cursor-pointer hover:shadow-lg transition-shadow transform hover:scale-105" onclick="showStatisticDetail('dipinjam')">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-orange-100 text-orange-600 mr-4">
+                            <span class="material-icons">schedule</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-600">Masih Dipinjam</p>
+                            <p class="text-2xl font-bold text-gray-900" id="bukuDipinjam">0</p>
+                        </div>
+                        <div class="text-orange-400">
+                            <span class="material-icons">chevron_right</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 cursor-pointer hover:shadow-lg transition-shadow transform hover:scale-105" onclick="showStatisticDetail('dikembalikan')">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-green-100 text-green-600 mr-4">
+                            <span class="material-icons">check_circle</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-600">Sudah Dikembalikan</p>
+                            <p class="text-2xl font-bold text-gray-900" id="bukuDikembalikan">0</p>
+                        </div>
+                        <div class="text-green-400">
+                            <span class="material-icons">chevron_right</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Calendar -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold mb-4 flex items-center">
+                        <span class="material-icons mr-2">calendar_today</span>
+                        Kalender Peminjaman
+                    </h3>
+                    <div class="mb-4 flex justify-between items-center">
+                        <button onclick="changeMonth(-1)" class="p-2 hover:bg-gray-100 rounded">
+                            <span class="material-icons">chevron_left</span>
+                        </button>
+                        <h4 id="currentMonth" class="font-medium text-lg"></h4>
+                        <button onclick="changeMonth(1)" class="p-2 hover:bg-gray-100 rounded">
+                            <span class="material-icons">chevron_right</span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 mb-2">
+                        <div class="text-center text-xs font-medium text-gray-500 py-2">Min</div>
+                        <div class="text-center text-xs font-medium text-gray-500 py-2">Sen</div>
+                        <div class="text-center text-xs font-medium text-gray-500 py-2">Sel</div>
+                        <div class="text-center text-xs font-medium text-gray-500 py-2">Rab</div>
+                        <div class="text-center text-xs font-medium text-gray-500 py-2">Kam</div>
+                        <div class="text-center text-xs font-medium text-gray-500 py-2">Jum</div>
+                        <div class="text-center text-xs font-medium text-gray-500 py-2">Sab</div>
+                    </div>
+                    <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
+                </div>
+
+                <!-- Daily Activities -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold flex items-center">
+                            <span class="material-icons mr-2">event_note</span>
+                            Aktivitas Hari Ini
+                        </h3>
+                        <div class="flex items-center gap-2">
+                            <button onclick="previousActivityPage()" id="prevActivityBtn" class="p-2 rounded-lg border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span class="material-icons">chevron_left</span>
+                            </button>
+                            <span id="activityPageInfo" class="text-sm text-gray-600">1 / 1</span>
+                            <button onclick="nextActivityPage()" id="nextActivityBtn" class="p-2 rounded-lg border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span class="material-icons">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Activity Filter Buttons -->
+                    <div class="flex gap-2 mb-4">
+                        <button onclick="filterActivities('all')" id="filterAll" class="px-3 py-1 text-xs rounded-full border bg-blue-500 text-white">
+                            Semua
+                        </button>
+                        <button onclick="filterActivities('peminjaman')" id="filterPeminjaman" class="px-3 py-1 text-xs rounded-full border border-blue-200 text-blue-600 hover:bg-blue-50">
+                            Peminjaman
+                        </button>
+                        <button onclick="filterActivities('pengembalian')" id="filterPengembalian" class="px-3 py-1 text-xs rounded-full border border-green-200 text-green-600 hover:bg-green-50">
+                            Pengembalian
+                        </button>
+                    </div>
+                    
+                    <div id="todayActivities">
+                        <p class="text-gray-500 text-center py-8">Pilih tanggal di kalender untuk melihat aktivitas</p>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Peminjaman Section -->
+        <div id="peminjaman" class="section hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <!-- Header Section -->
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 px-8 py-6">
+                        <div class="flex items-center">
+                            <div class="bg-white bg-opacity-20 rounded-full p-3 mr-4">
+                                <span class="material-icons text-white text-2xl">library_add</span>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-white">Form Peminjaman Buku</h2>
+                                <p class="text-blue-100 text-sm mt-1">Silakan lengkapi data peminjaman buku di bawah ini</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Section -->
+                    <div class="px-8 py-8">
+                        <form id="peminjamanForm" class="space-y-8">
+                            <!-- Data Peminjam Section -->
+                            <div class="space-y-6">
+                                <div class="border-l-4 border-blue-500 pl-4">
+                                    <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                                        <span class="material-icons text-blue-500 mr-2">person</span>
+                                        Data Peminjam
+                                    </h3>
+                                    <p class="text-sm text-gray-600 mt-1">Informasi identitas peminjam</p>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    <div class="space-y-2">
+                                        <label class="block text-sm font-semibold text-gray-700 flex items-center">
+                                            <span class="material-icons text-sm mr-1 text-gray-500">badge</span>
+                                            Nama Peminjam
+                                        </label>
+                                        <input type="text" id="namaPeminjam" required 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                                               placeholder="Masukkan nama lengkap">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="block text-sm font-semibold text-gray-700 flex items-center">
+                                            <span class="material-icons text-sm mr-1 text-gray-500">school</span>
+                                            Kelas/Jabatan
+                                        </label>
+                                        <input type="text" id="kelasJabatan" required 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                                               placeholder="Contoh: Kelas 3A, Guru Matematika, Staff Perpustakaan">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Data Buku Section -->
+                            <div class="space-y-6">
+                                <div class="border-l-4 border-green-500 pl-4">
+                                    <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                                        <span class="material-icons text-green-500 mr-2">menu_book</span>
+                                        Data Buku
+                                    </h3>
+                                    <p class="text-sm text-gray-600 mt-1">Informasi buku yang akan dipinjam</p>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                    <div class="lg:col-span-2 space-y-2">
+                                        <label class="block text-sm font-semibold text-gray-700 flex items-center">
+                                            <span class="material-icons text-sm mr-1 text-gray-500">book</span>
+                                            Judul Buku
+                                        </label>
+                                        <input type="text" id="judulBuku" required 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                                               placeholder="Masukkan judul buku">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="block text-sm font-semibold text-gray-700 flex items-center">
+                                            <span class="material-icons text-sm mr-1 text-gray-500">format_list_numbered</span>
+                                            Jumlah Buku
+                                        </label>
+                                        <input type="number" id="jumlahBuku" min="1" value="1" required 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                                               placeholder="1">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Detail Peminjaman Section -->
+                            <div class="space-y-6">
+                                <div class="border-l-4 border-orange-500 pl-4">
+                                    <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                                        <span class="material-icons text-orange-500 mr-2">event_note</span>
+                                        Detail Peminjaman
+                                    </h3>
+                                    <p class="text-sm text-gray-600 mt-1">Tanggal dan keterangan tambahan</p>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    <div class="space-y-2">
+                                        <label class="block text-sm font-semibold text-gray-700 flex items-center">
+                                            <span class="material-icons text-sm mr-1 text-gray-500">calendar_today</span>
+                                            Tanggal Pinjam
+                                        </label>
+                                        <input type="date" id="tanggalPinjam" required 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="block text-sm font-semibold text-gray-700 flex items-center">
+                                            <span class="material-icons text-sm mr-1 text-gray-500">note</span>
+                                            Keterangan Buku
+                                        </label>
+                                        <input type="text" id="keteranganBuku" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                                               placeholder="Kondisi buku, catatan khusus...">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="pt-6 border-t border-gray-200">
+                                <div class="flex justify-end">
+                                    <button type="submit" class="bg-blue-500 text-white px-8 py-3 rounded-lg hover:bg-blue-600 flex items-center shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+                                        <span class="material-icons mr-2">save</span>
+                                        Simpan Peminjaman
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pengembalian Section -->
+        <div id="pengembalian" class="section hidden">
+            <div class="max-w-7xl mx-auto">
+                <!-- Header Section -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 px-8 py-6">
+                        <div class="flex items-center">
+                            <div class="bg-white bg-opacity-20 rounded-full p-3 mr-4">
+                                <span class="material-icons text-white text-2xl">assignment_return</span>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-white">Pengembalian Buku</h2>
+                                <p class="text-green-100 text-sm mt-1">Kelola pengembalian buku yang dipinjam</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Search Section -->
+                    <div class="px-8 py-6 bg-gray-50 border-b">
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700 flex items-center">
+                                <span class="material-icons text-sm mr-1 text-gray-500">search</span>
+                                Cari Peminjam
+                            </label>
+                            <div class="flex gap-4">
+                                <input type="text" id="searchPeminjam" placeholder="Ketik nama peminjam atau judul buku untuk mencari..." 
+                                       class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 bg-white"
+                                       oninput="filterBorrowedCards()">
+                                <button onclick="searchBorrower()" class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 flex items-center shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+                                    <span class="material-icons mr-2">search</span>
+                                    Cari
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book Cards Section -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
+                    <div class="px-8 py-6 border-b border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                                    <span class="material-icons text-orange-500 mr-2">library_books</span>
+                                    Buku yang Sedang Dipinjam
+                                </h3>
+                                <p class="text-sm text-gray-600 mt-1">Klik pada kartu buku untuk memproses pengembalian</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="previousPage()" id="prevBtn" class="p-2 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                                    <span class="material-icons">chevron_left</span>
+                                </button>
+                                <span id="pageInfo" class="text-sm text-gray-600 bg-gray-100 px-3 py-1 rounded-full">1 / 1</span>
+                                <button onclick="nextPage()" id="nextBtn" class="p-2 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                                    <span class="material-icons">chevron_right</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="px-8 py-6">
+                        <div id="borrowedCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            <!-- Cards will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Borrowed books list (hidden by default) -->
+                <div id="borrowedBooksList" class="hidden bg-white rounded-xl shadow-lg overflow-hidden mb-6">
+                    <div class="px-8 py-6 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                            <span class="material-icons text-blue-500 mr-2">list</span>
+                            Hasil Pencarian
+                        </h3>
+                    </div>
+                    <div class="px-8 py-6">
+                        <div id="borrowedBooksContent" class="space-y-4"></div>
+                    </div>
+                </div>
+
+                <!-- Return form -->
+                <div id="returnForm" class="hidden">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="bg-gradient-to-r from-orange-500 to-orange-600 px-8 py-6">
+                            <div class="flex items-center">
+                                <div class="bg-white bg-opacity-20 rounded-full p-3 mr-4">
+                                    <span class="material-icons text-white text-2xl">edit_note</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">Form Pengembalian</h3>
+                                    <p class="text-orange-100 text-sm mt-1">Lengkapi informasi pengembalian buku</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="px-8 py-8">
+                            <form id="pengembalianForm" class="space-y-6">
+                                <input type="hidden" id="returnRowIndex">
+                                
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    <div class="space-y-2">
+                                        <label class="block text-sm font-semibold text-gray-700 flex items-center">
+                                            <span class="material-icons text-sm mr-1 text-gray-500">calendar_today</span>
+                                            Tanggal Pengembalian
+                                        </label>
+                                        <input type="date" id="tanggalKembali" required 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="block text-sm font-semibold text-gray-700 flex items-center">
+                                            <span class="material-icons text-sm mr-1 text-gray-500">note</span>
+                                            Keterangan Pengembalian
+                                        </label>
+                                        <input type="text" id="keteranganKembali" placeholder="Kondisi buku saat dikembalikan, catatan khusus..." 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white">
+                                    </div>
+                                </div>
+                                
+                                <div class="pt-6 border-t border-gray-200">
+                                    <div class="flex justify-end">
+                                        <button type="submit" class="bg-green-500 text-white px-8 py-3 rounded-lg hover:bg-green-600 flex items-center shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+                                            <span class="material-icons mr-2">assignment_return</span>
+                                            Kembalikan Buku
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Riwayat Section -->
+        <div id="riwayat" class="section hidden">
+            <div class="max-w-7xl mx-auto">
+                <!-- Header Section -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 px-8 py-6">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="bg-white bg-opacity-20 rounded-full p-3 mr-4">
+                                    <span class="material-icons text-white text-2xl">history</span>
+                                </div>
+                                <div>
+                                    <h2 class="text-2xl font-bold text-white">Riwayat Peminjaman</h2>
+                                    <p class="text-purple-100 text-sm mt-1">Data diurutkan dari yang terbaru ke terlama</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="previousHistoryPage()" id="prevHistoryBtn" class="p-2 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all">
+                                    <span class="material-icons">chevron_left</span>
+                                </button>
+                                <span id="historyPageInfo" class="text-sm text-white bg-white bg-opacity-20 px-3 py-1 rounded-full">1 / 1</span>
+                                <button onclick="nextHistoryPage()" id="nextHistoryBtn" class="p-2 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all">
+                                    <span class="material-icons">chevron_right</span>
+                                </button>
+                                <button onclick="loadHistory()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 flex items-center ml-2 shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+                                    <span class="material-icons mr-2">refresh</span>
+                                    Refresh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Filters Section -->
+                    <div class="px-8 py-6 bg-gray-50 border-b">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700 flex items-center">
+                                    <span class="material-icons text-sm mr-1 text-gray-500">person_search</span>
+                                    Filter Nama
+                                </label>
+                                <input type="text" id="filterNama" placeholder="Ketik nama peminjam untuk mencari..." 
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-700 flex items-center">
+                                    <span class="material-icons text-sm mr-1 text-gray-500">filter_list</span>
+                                    Filter Status
+                                </label>
+                                <select id="filterStatus" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white">
+                                    <option value="">Semua Status</option>
+                                    <option value="Dipinjam">Dipinjam</option>
+                                    <option value="Dikembalikan">Dikembalikan</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end">
+                                <button onclick="applyFilters()" class="w-full bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+                                    <span class="material-icons mr-2">search</span>
+                                    Terapkan Filter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Section -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="px-8 py-6 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                            <span class="material-icons text-purple-500 mr-2">table_view</span>
+                            Data Riwayat Peminjaman
+                        </h3>
+                        <p class="text-sm text-gray-600 mt-1">Menampilkan maksimal 10 data per halaman</p>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gradient-to-r from-gray-50 to-gray-100">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider border-r border-gray-200">
+                                        <div class="flex items-center">
+                                            <span class="material-icons text-sm mr-1">tag</span>
+                                            No.
+                                        </div>
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider border-r border-gray-200">
+                                        <div class="flex items-center">
+                                            <span class="material-icons text-sm mr-1">person</span>
+                                            Nama Peminjam
+                                        </div>
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider border-r border-gray-200">
+                                        <div class="flex items-center">
+                                            <span class="material-icons text-sm mr-1">school</span>
+                                            Kelas/Jabatan
+                                        </div>
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider border-r border-gray-200">
+                                        <div class="flex items-center">
+                                            <span class="material-icons text-sm mr-1">menu_book</span>
+                                            Judul Buku
+                                        </div>
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider border-r border-gray-200">
+                                        <div class="flex items-center">
+                                            <span class="material-icons text-sm mr-1">format_list_numbered</span>
+                                            Jumlah
+                                        </div>
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider border-r border-gray-200">
+                                        <div class="flex items-center">
+                                            <span class="material-icons text-sm mr-1">calendar_today</span>
+                                            Tgl Pinjam
+                                        </div>
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider border-r border-gray-200">
+                                        <div class="flex items-center">
+                                            <span class="material-icons text-sm mr-1">assignment_return</span>
+                                            Tgl Kembali
+                                        </div>
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider border-r border-gray-200">
+                                        <div class="flex items-center">
+                                            <span class="material-icons text-sm mr-1">note</span>
+                                            Keterangan
+                                        </div>
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">
+                                        <div class="flex items-center">
+                                            <span class="material-icons text-sm mr-1">info</span>
+                                            Status
+                                        </div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody" class="bg-white divide-y divide-gray-100">
+                                <!-- Data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg p-6 flex items-center space-x-3">
+            <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500"></div>
+            <span>Memproses...</span>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="fixed top-4 right-4 z-50"></div>
+
+    <!-- Statistics Detail Modal -->
+    <div id="statisticModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg max-w-4xl w-full mx-4 max-h-[90vh] overflow-hidden">
+            <div class="flex justify-between items-center p-6 border-b">
+                <h3 id="modalTitle" class="text-xl font-semibold"></h3>
+                <button onclick="closeStatisticModal()" class="text-gray-400 hover:text-gray-600">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto max-h-[70vh]">
+                <div id="modalContent" class="space-y-4">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz9_uo3zih0wQW-W6D_PGXcK66byYCIiKGr4-ZMPgkbjNZIPDHUQHDR0ucvvFz6sBbl/exec';
+        const SPREADSHEET_ID = '1spaz0cV7QLV22tjgiFTlEOcyOEmGa3Ed-louIBkuiXs';
+        const SHEET_NAME = 'Data_Peminjam_Buku';
+        
+        let allData = [];
+        let currentSection = 'dashboard';
+        let currentCalendarDate = new Date();
+        let selectedDate = null;
+        let currentPage = 1;
+        let cardsPerPage = 10;
+        let filteredBorrowedBooks = [];
+        let currentActivityPage = 1;
+        let activitiesPerPage = 5;
+        let currentDateActivities = [];
+        let currentActivityFilter = 'all';
+        let currentHistoryPage = 1;
+        let historyPerPage = 10;
+        let filteredHistoryData = [];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date as default
+            document.getElementById('tanggalPinjam').value = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggalKembali').value = new Date().toISOString().split('T')[0];
+            
+            // Load initial data and then initialize calendar
+            loadDashboardData().then(() => {
+                // Initialize calendar after data is loaded
+                generateCalendar();
+                showTodayActivities();
+            });
+            
+            // Set up form handlers
+            document.getElementById('peminjamanForm').addEventListener('submit', handlePeminjaman);
+            document.getElementById('pengembalianForm').addEventListener('submit', handlePengembalian);
+            
+
+        });
+
+        // Navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'text-blue-600');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            event.target.classList.remove('border-transparent', 'text-gray-500');
+            event.target.classList.add('border-blue-500', 'text-blue-600');
+            
+            currentSection = sectionName;
+            
+            // Load section-specific data
+            if (sectionName === 'dashboard') {
+                loadDashboardData();
+            } else if (sectionName === 'riwayat') {
+                loadHistory();
+            } else if (sectionName === 'pengembalian') {
+                loadBorrowedCards();
+            }
+        }
+
+        // Show loading
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.remove('hidden');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.add('hidden');
+        }
+
+        // Show message
+        function showMessage(message, type = 'success') {
+            const container = document.getElementById('messageContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `p-4 rounded-lg shadow-lg mb-2 ${type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`;
+            messageDiv.textContent = message;
+            
+            container.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 3000);
+        }
+
+        // Format date for display (DD/MM/YYYY)
+        function formatDateDisplay(dateString) {
+            if (!dateString) return '-';
+            
+            try {
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) return dateString;
+                
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+                
+                return `${day}/${month}/${year}`;
+            } catch (error) {
+                return dateString;
+            }
+        }
+
+        // Google Sheets API calls via Google Apps Script
+        
+        async function loadDashboardData() {
+            showLoading();
+            
+            try {
+                // Try to load from Google Sheets first
+                const response = await fetch(`${GOOGLE_SCRIPT_URL}?action=getAllData`, {
+                    method: 'GET',
+                    mode: 'cors',
+                    headers: {
+                        'Accept': 'application/json',
+                    }
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    
+                    if (result.success && result.data) {
+                        allData = result.data;
+                        updateDashboardStats();
+                        showMessage('Data berhasil dimuat dari Google Sheets!');
+                        hideLoading();
+                        return Promise.resolve();
+                    }
+                }
+                
+                throw new Error('Google Sheets response not successful');
+                
+            } catch (error) {
+                console.error('Error loading from Google Sheets:', error);
+                showMessage('Menggunakan data demo. Pastikan Google Apps Script sudah di-deploy dengan benar.', 'error');
+                
+                // Use demo data as fallback with today's date for testing
+                const today = new Date().toISOString().split('T')[0];
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                const yesterdayStr = yesterday.toISOString().split('T')[0];
+                
+                allData = [
+                    {
+                        no: 1,
+                        nama: 'Ahmad Rizki',
+                        kelas: 'Kelas 3A',
+                        judul: 'Matematika Dasar',
+                        jumlah: 1,
+                        tanggalPinjam: yesterdayStr,
+                        tanggalKembali: today,
+                        keterangan: 'Baik',
+                        status: 'Dikembalikan'
+                    },
+                    {
+                        no: 2,
+                        nama: 'Siti Nurhaliza',
+                        kelas: 'Kelas 2B',
+                        judul: 'Bahasa Indonesia',
+                        jumlah: 1,
+                        tanggalPinjam: today,
+                        tanggalKembali: '',
+                        keterangan: 'Baik',
+                        status: 'Dipinjam'
+                    },
+                    {
+                        no: 3,
+                        nama: 'Budi Santoso',
+                        kelas: 'Guru',
+                        judul: 'Panduan Mengajar',
+                        jumlah: 2,
+                        tanggalPinjam: today,
+                        tanggalKembali: '',
+                        keterangan: 'Baik',
+                        status: 'Dipinjam'
+                    },
+                    {
+                        no: 4,
+                        nama: 'Maya Sari',
+                        kelas: 'Kelas 1A',
+                        judul: 'Cerita Rakyat',
+                        jumlah: 1,
+                        tanggalPinjam: '2024-01-10',
+                        tanggalKembali: today,
+                        keterangan: 'Baik',
+                        status: 'Dikembalikan'
+                    }
+                ];
+                updateDashboardStats();
+            }
+            
+            hideLoading();
+            return Promise.resolve();
+        }
+
+        function updateDashboardStats() {
+            const total = allData.length;
+            const dipinjam = allData.filter(item => item.status === 'Dipinjam').length;
+            const dikembalikan = allData.filter(item => item.status === 'Dikembalikan').length;
+            
+            document.getElementById('totalPeminjaman').textContent = total;
+            document.getElementById('bukuDipinjam').textContent = dipinjam;
+            document.getElementById('bukuDikembalikan').textContent = dikembalikan;
+            
+            // Update calendar when data changes
+            if (currentSection === 'dashboard') {
+                generateCalendar();
+                if (selectedDate) {
+                    showActivitiesForDate(selectedDate);
+                }
+            } else if (currentSection === 'pengembalian') {
+                loadBorrowedCards();
+            }
+        }
+
+
+
+        // Handle peminjaman form
+        async function handlePeminjaman(e) {
+            e.preventDefault();
+            showLoading();
+            
+            const formData = {
+                nama: document.getElementById('namaPeminjam').value,
+                kelas: document.getElementById('kelasJabatan').value,
+                judul: document.getElementById('judulBuku').value,
+                jumlah: document.getElementById('jumlahBuku').value,
+                tanggalPinjam: document.getElementById('tanggalPinjam').value,
+                keterangan: document.getElementById('keteranganBuku').value
+            };
+            
+            // Add to local data immediately for better UX
+            const newEntry = {
+                no: allData.length + 1,
+                nama: formData.nama,
+                kelas: formData.kelas,
+                judul: formData.judul,
+                jumlah: parseInt(formData.jumlah),
+                tanggalPinjam: formData.tanggalPinjam,
+                tanggalKembali: '',
+                keterangan: formData.keterangan,
+                status: 'Dipinjam'
+            };
+            
+            allData.push(newEntry);
+            updateDashboardStats();
+            
+            // Reset form
+            document.getElementById('peminjamanForm').reset();
+            document.getElementById('tanggalPinjam').value = new Date().toISOString().split('T')[0];
+            
+            try {
+                // Try to save to Google Sheets
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        action: 'addBorrowing',
+                        nama: formData.nama,
+                        kelas: formData.kelas,
+                        judul: formData.judul,
+                        jumlah: formData.jumlah,
+                        tanggalPinjam: formData.tanggalPinjam,
+                        keterangan: formData.keterangan
+                    })
+                });
+                
+                showMessage('Peminjaman berhasil disimpan! (Data juga dikirim ke Google Sheets)');
+                
+            } catch (error) {
+                console.error('Error saving to Google Sheets:', error);
+                showMessage('Peminjaman berhasil disimpan secara lokal. Google Sheets mungkin tidak tersedia.');
+            }
+            
+            hideLoading();
+        }
+
+        // Load borrowed cards
+        function loadBorrowedCards() {
+            filteredBorrowedBooks = allData.filter(item => item.status === 'Dipinjam');
+            currentPage = 1;
+            displayBorrowedCards();
+        }
+
+        // Filter borrowed cards based on search
+        function filterBorrowedCards() {
+            const query = document.getElementById('searchPeminjam').value.toLowerCase();
+            
+            if (!query) {
+                filteredBorrowedBooks = allData.filter(item => item.status === 'Dipinjam');
+            } else {
+                filteredBorrowedBooks = allData.filter(item => 
+                    item.status === 'Dipinjam' && 
+                    (item.nama.toLowerCase().includes(query) || item.judul.toLowerCase().includes(query))
+                );
+            }
+            
+            currentPage = 1;
+            displayBorrowedCards();
+        }
+
+        // Display borrowed cards with pagination
+        function displayBorrowedCards() {
+            const container = document.getElementById('borrowedCardsContainer');
+            const startIndex = (currentPage - 1) * cardsPerPage;
+            const endIndex = startIndex + cardsPerPage;
+            const currentCards = filteredBorrowedBooks.slice(startIndex, endIndex);
+            
+            if (currentCards.length === 0) {
+                container.innerHTML = '<div class="col-span-full text-center text-gray-500 py-8">Tidak ada buku yang sedang dipinjam</div>';
+            } else {
+                container.innerHTML = currentCards.map(book => `
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg p-4 border border-blue-200 hover:shadow-md transition-shadow cursor-pointer" onclick="selectBookForReturn(${book.no})">
+                        <div class="flex flex-col h-full">
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-sm text-gray-800 mb-2 line-clamp-2">${book.judul}</h4>
+                                <p class="text-xs text-gray-600 mb-1">
+                                    <span class="material-icons text-xs mr-1">person</span>
+                                    ${book.nama}
+                                </p>
+                                <p class="text-xs text-gray-600 mb-1">
+                                    <span class="material-icons text-xs mr-1">school</span>
+                                    ${book.kelas}
+                                </p>
+                                <p class="text-xs text-gray-600 mb-2">
+                                    <span class="material-icons text-xs mr-1">calendar_today</span>
+                                    ${formatDateDisplay(book.tanggalPinjam)}
+                                </p>
+                            </div>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded-full">
+                                    ${book.jumlah} buku
+                                </span>
+                                <button class="text-xs bg-green-500 text-white px-3 py-1 rounded-full hover:bg-green-600 transition-colors">
+                                    Kembalikan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            updatePagination();
+        }
+
+        // Update pagination controls
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredBorrowedBooks.length / cardsPerPage);
+            const pageInfo = document.getElementById('pageInfo');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            pageInfo.textContent = `${currentPage} / ${totalPages || 1}`;
+            
+            prevBtn.disabled = currentPage <= 1;
+            nextBtn.disabled = currentPage >= totalPages;
+            
+            if (prevBtn.disabled) {
+                prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+            
+            if (nextBtn.disabled) {
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // Pagination functions
+        function nextPage() {
+            const totalPages = Math.ceil(filteredBorrowedBooks.length / cardsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                displayBorrowedCards();
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                displayBorrowedCards();
+            }
+        }
+
+        // History pagination functions
+        function nextHistoryPage() {
+            const totalPages = Math.ceil(filteredHistoryData.length / historyPerPage);
+            if (currentHistoryPage < totalPages) {
+                currentHistoryPage++;
+                displayHistory();
+            }
+        }
+
+        function previousHistoryPage() {
+            if (currentHistoryPage > 1) {
+                currentHistoryPage--;
+                displayHistory();
+            }
+        }
+
+        // Update history pagination controls
+        function updateHistoryPagination() {
+            const totalPages = Math.ceil(filteredHistoryData.length / historyPerPage);
+            const pageInfo = document.getElementById('historyPageInfo');
+            const prevBtn = document.getElementById('prevHistoryBtn');
+            const nextBtn = document.getElementById('nextHistoryBtn');
+            
+            pageInfo.textContent = `${currentHistoryPage} / ${totalPages || 1}`;
+            
+            prevBtn.disabled = currentHistoryPage <= 1;
+            nextBtn.disabled = currentHistoryPage >= totalPages;
+            
+            if (prevBtn.disabled) {
+                prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+            
+            if (nextBtn.disabled) {
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // Activity pagination functions
+        function nextActivityPage() {
+            const totalPages = Math.ceil(currentDateActivities.length / activitiesPerPage);
+            if (currentActivityPage < totalPages) {
+                currentActivityPage++;
+                displayActivitiesForDate();
+            }
+        }
+
+        function previousActivityPage() {
+            if (currentActivityPage > 1) {
+                currentActivityPage--;
+                displayActivitiesForDate();
+            }
+        }
+
+        // Search borrower for return
+        function searchBorrower() {
+            const query = document.getElementById('searchPeminjam').value.toLowerCase();
+            if (!query) return;
+            
+            const borrowedBooks = allData.filter(item => 
+                item.status === 'Dipinjam' && 
+                (item.nama.toLowerCase().includes(query) || item.judul.toLowerCase().includes(query))
+            );
+            
+            displayBorrowedBooks(borrowedBooks);
+        }
+
+        function displayBorrowedBooks(books) {
+            const container = document.getElementById('borrowedBooksContent');
+            const listDiv = document.getElementById('borrowedBooksList');
+            
+            if (books.length === 0) {
+                container.innerHTML = '<p class="text-gray-500">Tidak ada buku yang sedang dipinjam.</p>';
+            } else {
+                container.innerHTML = books.map((book, index) => `
+                    <div class="border rounded-lg p-3 flex justify-between items-center">
+                        <div>
+                            <p class="font-medium">${book.nama} - ${book.judul}</p>
+                            <p class="text-sm text-gray-600">Kelas: ${book.kelas} | Dipinjam: ${formatDateDisplay(book.tanggalPinjam)} | Jumlah: ${book.jumlah}</p>
+                        </div>
+                        <button onclick="selectBookForReturn(${book.no})" class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">
+                            Kembalikan
+                        </button>
+                    </div>
+                `).join('');
+            }
+            
+            listDiv.classList.remove('hidden');
+        }
+
+        function selectBookForReturn(bookNo) {
+            const book = allData.find(item => item.no === bookNo);
+            if (book) {
+                document.getElementById('returnRowIndex').value = bookNo;
+                document.getElementById('returnForm').classList.remove('hidden');
+                
+                // Scroll to form
+                document.getElementById('returnForm').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Handle pengembalian form
+        async function handlePengembalian(e) {
+            e.preventDefault();
+            showLoading();
+            
+            const bookNo = parseInt(document.getElementById('returnRowIndex').value);
+            const tanggalKembali = document.getElementById('tanggalKembali').value;
+            const keteranganKembali = document.getElementById('keteranganKembali').value;
+            
+            // Update local data immediately for better UX
+            const bookIndex = allData.findIndex(item => item.no === bookNo);
+            if (bookIndex !== -1) {
+                allData[bookIndex].tanggalKembali = tanggalKembali;
+                allData[bookIndex].status = 'Dikembalikan';
+                if (keteranganKembali) {
+                    allData[bookIndex].keterangan += ` | Pengembalian: ${keteranganKembali}`;
+                }
+            }
+            
+            // Reset forms
+            document.getElementById('pengembalianForm').reset();
+            document.getElementById('tanggalKembali').value = new Date().toISOString().split('T')[0];
+            document.getElementById('returnForm').classList.add('hidden');
+            document.getElementById('borrowedBooksList').classList.add('hidden');
+            document.getElementById('searchPeminjam').value = '';
+            
+            updateDashboardStats();
+            
+            try {
+                // Try to update Google Sheets
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        action: 'updateReturn',
+                        bookNo: bookNo,
+                        tanggalKembali: tanggalKembali,
+                        keterangan: keteranganKembali
+                    })
+                });
+                
+                showMessage('Buku berhasil dikembalikan! (Data juga diupdate di Google Sheets)');
+                
+            } catch (error) {
+                console.error('Error updating Google Sheets:', error);
+                showMessage('Buku berhasil dikembalikan secara lokal. Google Sheets mungkin tidak tersedia.');
+            }
+            
+            hideLoading();
+        }
+
+        // Load history
+        async function loadHistory() {
+            showLoading();
+            
+            try {
+                // Try to refresh from Google Sheets
+                const response = await fetch(`${GOOGLE_SCRIPT_URL}?action=getAllData`, {
+                    method: 'GET',
+                    mode: 'cors',
+                    headers: {
+                        'Accept': 'application/json',
+                    }
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    
+                    if (result.success && result.data) {
+                        allData = result.data;
+                        // Sort data by newest first (by no field descending)
+                        filteredHistoryData = [...allData].sort((a, b) => b.no - a.no);
+                        currentHistoryPage = 1;
+                        displayHistory();
+                        updateDashboardStats();
+                        showMessage('Riwayat berhasil dimuat dari Google Sheets!');
+                        hideLoading();
+                        return;
+                    }
+                }
+                
+                throw new Error('Google Sheets not available');
+                
+            } catch (error) {
+                console.error('Error loading from Google Sheets:', error);
+                showMessage('Menampilkan data lokal. Google Sheets mungkin tidak tersedia.');
+                // Sort data by newest first (by no field descending)
+                filteredHistoryData = [...allData].sort((a, b) => b.no - a.no);
+                currentHistoryPage = 1;
+                displayHistory(); // Use cached/local data
+            }
+            
+            hideLoading();
+        }
+
+        function displayHistory() {
+            const tbody = document.getElementById('historyTableBody');
+            
+            if (filteredHistoryData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="px-6 py-16 text-center">
+                            <div class="flex flex-col items-center justify-center">
+                                <span class="material-icons text-6xl text-gray-300 mb-4">history</span>
+                                <p class="text-gray-500 text-lg font-medium mb-2">Tidak ada data riwayat</p>
+                                <p class="text-gray-400 text-sm">Belum ada peminjaman yang tercatat atau coba ubah filter pencarian</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                updateHistoryPagination();
+                return;
+            }
+            
+            // Calculate pagination
+            const startIndex = (currentHistoryPage - 1) * historyPerPage;
+            const endIndex = startIndex + historyPerPage;
+            const paginatedData = filteredHistoryData.slice(startIndex, endIndex);
+            
+            tbody.innerHTML = paginatedData.map((item, index) => `
+                <tr class="hover:bg-blue-50 transition-colors duration-200 ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900 border-r border-gray-100">
+                        <div class="flex items-center">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-bold">${item.no}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 border-r border-gray-100">
+                        <div class="flex items-center">
+                            <span class="material-icons text-sm text-gray-400 mr-2">person</span>
+                            <span class="font-medium">${item.nama}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 border-r border-gray-100">
+                        <div class="flex items-center">
+                            <span class="material-icons text-sm text-gray-400 mr-2">school</span>
+                            ${item.kelas}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-900 border-r border-gray-100 max-w-xs">
+                        <div class="flex items-start">
+                            <span class="material-icons text-sm text-gray-400 mr-2 mt-0.5">menu_book</span>
+                            <span class="font-medium line-clamp-2">${item.judul}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 border-r border-gray-100">
+                        <div class="flex items-center">
+                            <span class="material-icons text-sm text-gray-400 mr-2">format_list_numbered</span>
+                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded-full text-xs font-semibold">${item.jumlah}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 border-r border-gray-100">
+                        <div class="flex items-center">
+                            <span class="material-icons text-sm text-blue-400 mr-2">calendar_today</span>
+                            ${formatDateDisplay(item.tanggalPinjam)}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 border-r border-gray-100">
+                        <div class="flex items-center">
+                            <span class="material-icons text-sm text-green-400 mr-2">assignment_return</span>
+                            ${formatDateDisplay(item.tanggalKembali) || '-'}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-700 max-w-xs break-words border-r border-gray-100">
+                        <div class="flex items-start">
+                            <span class="material-icons text-sm text-gray-400 mr-2 mt-0.5">note</span>
+                            <span class="line-clamp-3">${item.keterangan || '-'}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <span class="material-icons text-sm ${item.status === 'Dipinjam' ? 'text-orange-400' : 'text-green-400'} mr-2">
+                                ${item.status === 'Dipinjam' ? 'schedule' : 'check_circle'}
+                            </span>
+                            <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${item.status === 'Dipinjam' ? 'bg-orange-100 text-orange-800' : 'bg-green-100 text-green-800'}">
+                                ${item.status}
+                            </span>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            updateHistoryPagination();
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const nameFilter = document.getElementById('filterNama').value.toLowerCase();
+            const statusFilter = document.getElementById('filterStatus').value;
+            
+            // Start with sorted data (newest first)
+            let filteredData = [...allData].sort((a, b) => b.no - a.no);
+            
+            if (nameFilter) {
+                filteredData = filteredData.filter(item => 
+                    item.nama.toLowerCase().includes(nameFilter)
+                );
+            }
+            
+            if (statusFilter) {
+                filteredData = filteredData.filter(item => 
+                    item.status === statusFilter
+                );
+            }
+            
+            filteredHistoryData = filteredData;
+            currentHistoryPage = 1; // Reset to first page
+            displayHistory();
+        }
+
+        // Calendar Functions
+        function generateCalendar() {
+            const year = currentCalendarDate.getFullYear();
+            const month = currentCalendarDate.getMonth();
+            
+            // Update month display
+            const monthNames = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDayOfWeek = firstDay.getDay(); // 0 = Sunday, 1 = Monday, etc.
+            
+            const calendarGrid = document.getElementById('calendarGrid');
+            calendarGrid.innerHTML = '';
+            
+            // Normalize date function for calendar
+            function normalizeDate(inputDate) {
+                if (!inputDate) return null;
+                
+                // If it's already in YYYY-MM-DD format
+                if (typeof inputDate === 'string' && inputDate.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                    return inputDate;
+                }
+                
+                // Try to parse as date and convert to YYYY-MM-DD
+                try {
+                    const parsed = new Date(inputDate);
+                    if (!isNaN(parsed.getTime())) {
+                        return parsed.toISOString().split('T')[0];
+                    }
+                } catch (e) {
+                    console.warn('Could not parse date:', inputDate);
+                }
+                
+                return null;
+            }
+            
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < startingDayOfWeek; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'h-10';
+                calendarGrid.appendChild(emptyCell);
+            }
+            
+            // Add days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayCell = document.createElement('div');
+                const currentDate = new Date(year, month, day);
+                const dateString = currentDate.toISOString().split('T')[0];
+                
+                // Count activities for this date with normalized comparison
+                const borrowingCount = allData.filter(item => {
+                    const normalizedDate = normalizeDate(item.tanggalPinjam);
+                    return normalizedDate === dateString;
+                }).length;
+                
+                const returnCount = allData.filter(item => {
+                    const normalizedDate = normalizeDate(item.tanggalKembali);
+                    return normalizedDate === dateString;
+                }).length;
+                
+                const totalActivities = borrowingCount + returnCount;
+                
+                // Check if it's today
+                const today = new Date();
+                const isToday = currentDate.toDateString() === today.toDateString();
+                
+                // Check if it's selected
+                const isSelected = selectedDate && currentDate.toDateString() === selectedDate.toDateString();
+                
+                dayCell.className = `h-10 flex flex-col items-center justify-center text-sm cursor-pointer rounded transition-colors relative ${
+                    isToday ? 'bg-blue-100 text-blue-800 font-semibold' : 
+                    isSelected ? 'bg-blue-500 text-white' :
+                    totalActivities > 0 ? 'bg-green-50 text-green-800 hover:bg-green-100' : 
+                    'hover:bg-gray-100'
+                }`;
+                
+                dayCell.innerHTML = `
+                    <span>${day}</span>
+                    ${totalActivities > 0 ? `<div class="w-1 h-1 bg-green-500 rounded-full absolute bottom-1" title="${totalActivities} aktivitas"></div>` : ''}
+                `;
+                
+                dayCell.onclick = () => selectDate(currentDate);
+                calendarGrid.appendChild(dayCell);
+            }
+        }
+
+        function changeMonth(direction) {
+            currentCalendarDate.setMonth(currentCalendarDate.getMonth() + direction);
+            generateCalendar();
+        }
+
+        function selectDate(date) {
+            selectedDate = date;
+            generateCalendar();
+            showActivitiesForDate(date);
+        }
+
+        function showTodayActivities() {
+            const today = new Date();
+            selectDate(today);
+        }
+
+        function showActivitiesForDate(date) {
+            const dateString = date.toISOString().split('T')[0];
+            
+            // Reset filter to 'all' when changing dates
+            currentActivityFilter = 'all';
+            currentActivityPage = 1;
+            
+            // Update filter button styles
+            document.querySelectorAll('[id^="filter"]').forEach(btn => {
+                btn.classList.remove('bg-blue-500', 'text-white', 'bg-green-500');
+                if (btn.id === 'filterAll') {
+                    btn.classList.remove('border-blue-200', 'text-blue-600', 'hover:bg-blue-50');
+                    btn.classList.add('bg-blue-500', 'text-white');
+                } else if (btn.id === 'filterPeminjaman') {
+                    btn.classList.add('border-blue-200', 'text-blue-600', 'hover:bg-blue-50');
+                } else if (btn.id === 'filterPengembalian') {
+                    btn.classList.add('border-green-200', 'text-green-600', 'hover:bg-green-50');
+                }
+            });
+            
+            // Normalize date comparison - handle different date formats from spreadsheet
+            function normalizeDate(inputDate) {
+                if (!inputDate) return null;
+                
+                // If it's already in YYYY-MM-DD format
+                if (typeof inputDate === 'string' && inputDate.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                    return inputDate;
+                }
+                
+                // Try to parse as date and convert to YYYY-MM-DD
+                try {
+                    const parsed = new Date(inputDate);
+                    if (!isNaN(parsed.getTime())) {
+                        return parsed.toISOString().split('T')[0];
+                    }
+                } catch (e) {
+                    console.warn('Could not parse date:', inputDate);
+                }
+                
+                return null;
+            }
+            
+            // Get activities for this date with normalized comparison
+            const borrowings = allData.filter(item => {
+                const normalizedDate = normalizeDate(item.tanggalPinjam);
+                return normalizedDate === dateString;
+            }).map(item => ({...item, type: 'peminjaman'}));
+            
+            const returns = allData.filter(item => {
+                const normalizedDate = normalizeDate(item.tanggalKembali);
+                return normalizedDate === dateString;
+            }).map(item => ({...item, type: 'pengembalian'}));
+            
+            // Combine and sort activities
+            currentDateActivities = [...borrowings, ...returns].sort((a, b) => b.no - a.no);
+            
+            displayActivitiesForDate();
+        }
+
+        function displayActivitiesForDate() {
+            const container = document.getElementById('todayActivities');
+            
+            if (currentDateActivities.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">Tidak ada aktivitas pada tanggal ini</p>';
+                updateActivityPagination();
+                return;
+            }
+            
+            // Get filtered activities based on current filter
+            const filteredActivities = getFilteredActivities();
+            
+            if (filteredActivities.length === 0) {
+                const filterText = currentActivityFilter === 'peminjaman' ? 'peminjaman' : 
+                                 currentActivityFilter === 'pengembalian' ? 'pengembalian' : 'aktivitas';
+                container.innerHTML = `<p class="text-gray-500 text-center py-8">Tidak ada ${filterText} pada tanggal ini</p>`;
+                updateActivityPagination();
+                return;
+            }
+            
+            // Calculate pagination
+            const startIndex = (currentActivityPage - 1) * activitiesPerPage;
+            const endIndex = startIndex + activitiesPerPage;
+            const paginatedActivities = filteredActivities.slice(startIndex, endIndex);
+            
+            const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const monthNames = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            
+            const date = selectedDate || new Date();
+            const dayName = dayNames[date.getDay()];
+            const day = date.getDate();
+            const month = monthNames[date.getMonth()];
+            const year = date.getFullYear();
+            
+            // Count totals for header
+            const borrowings = currentDateActivities.filter(item => item.type === 'peminjaman');
+            const returns = currentDateActivities.filter(item => item.type === 'pengembalian');
+            
+            let content = `
+                <div class="mb-4">
+                    <h4 class="font-semibold text-lg">${dayName}, ${day} ${month} ${year}</h4>
+                    <p class="text-xs text-gray-500">Peminjaman: ${borrowings.length} | Pengembalian: ${returns.length}</p>
+                </div>
+            `;
+            
+            // Group activities by type for display
+            const borrowingActivities = paginatedActivities.filter(item => item.type === 'peminjaman');
+            const returnActivities = paginatedActivities.filter(item => item.type === 'pengembalian');
+            
+            // Show borrowings if any
+            if (borrowingActivities.length > 0) {
+                content += `
+                    <div class="mb-6">
+                        <h5 class="font-medium text-blue-600 mb-3 flex items-center">
+                            <span class="material-icons text-sm mr-1">add_circle</span>
+                            Peminjaman ${currentActivityFilter === 'all' ? `(${borrowings.length})` : ''}
+                        </h5>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                            ${borrowingActivities.map(item => `
+                                <div class="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200 rounded-lg p-4 border hover:shadow-md transition-shadow">
+                                    <div class="flex flex-col h-full">
+                                        <div class="flex-1">
+                                            <h5 class="font-semibold text-sm text-gray-800 mb-2 line-clamp-2">${item.judul}</h5>
+                                            <p class="text-xs text-gray-600 mb-1">
+                                                <span class="material-icons text-xs mr-1">person</span>
+                                                ${item.nama}
+                                            </p>
+                                            <p class="text-xs text-gray-600 mb-1">
+                                                <span class="material-icons text-xs mr-1">school</span>
+                                                ${item.kelas}
+                                            </p>
+                                            <p class="text-xs text-gray-600 mb-2">
+                                                <span class="material-icons text-xs mr-1">library_books</span>
+                                                ${item.jumlah} buku
+                                            </p>
+                                            ${item.keterangan ? `<p class="text-xs text-gray-500 mt-1 line-clamp-2">${item.keterangan}</p>` : ''}
+                                        </div>
+                                        <div class="mt-2">
+                                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
+                                                #${item.no}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Show returns if any
+            if (returnActivities.length > 0) {
+                content += `
+                    <div class="mb-4">
+                        <h5 class="font-medium text-green-600 mb-3 flex items-center">
+                            <span class="material-icons text-sm mr-1">assignment_return</span>
+                            Pengembalian ${currentActivityFilter === 'all' ? `(${returns.length})` : ''}
+                        </h5>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                            ${returnActivities.map(item => `
+                                <div class="bg-gradient-to-br from-green-50 to-green-100 border-green-200 rounded-lg p-4 border hover:shadow-md transition-shadow">
+                                    <div class="flex flex-col h-full">
+                                        <div class="flex-1">
+                                            <h5 class="font-semibold text-sm text-gray-800 mb-2 line-clamp-2">${item.judul}</h5>
+                                            <p class="text-xs text-gray-600 mb-1">
+                                                <span class="material-icons text-xs mr-1">person</span>
+                                                ${item.nama}
+                                            </p>
+                                            <p class="text-xs text-gray-600 mb-1">
+                                                <span class="material-icons text-xs mr-1">school</span>
+                                                ${item.kelas}
+                                            </p>
+                                            <p class="text-xs text-gray-600 mb-2">
+                                                <span class="material-icons text-xs mr-1">library_books</span>
+                                                ${item.jumlah} buku
+                                            </p>
+                                            ${item.keterangan ? `<p class="text-xs text-gray-500 mt-1 line-clamp-2">${item.keterangan}</p>` : ''}
+                                        </div>
+                                        <div class="mt-2">
+                                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">
+                                                #${item.no}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = content;
+            updateActivityPagination();
+        }
+
+        function updateActivityPagination() {
+            const filteredActivities = getFilteredActivities();
+            const totalPages = Math.ceil(filteredActivities.length / activitiesPerPage);
+            const pageInfo = document.getElementById('activityPageInfo');
+            const prevBtn = document.getElementById('prevActivityBtn');
+            const nextBtn = document.getElementById('nextActivityBtn');
+            
+            pageInfo.textContent = `${currentActivityPage} / ${totalPages || 1}`;
+            
+            prevBtn.disabled = currentActivityPage <= 1;
+            nextBtn.disabled = currentActivityPage >= totalPages;
+            
+            if (prevBtn.disabled) {
+                prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+            
+            if (nextBtn.disabled) {
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // Filter activities based on current filter
+        function getFilteredActivities() {
+            if (currentActivityFilter === 'all') {
+                return currentDateActivities;
+            } else if (currentActivityFilter === 'peminjaman') {
+                return currentDateActivities.filter(item => item.type === 'peminjaman');
+            } else if (currentActivityFilter === 'pengembalian') {
+                return currentDateActivities.filter(item => item.type === 'pengembalian');
+            }
+            return currentDateActivities;
+        }
+
+        // Filter activities function
+        function filterActivities(filterType) {
+            currentActivityFilter = filterType;
+            currentActivityPage = 1; // Reset to first page
+            
+            // Update button styles
+            document.querySelectorAll('[id^="filter"]').forEach(btn => {
+                btn.classList.remove('bg-blue-500', 'text-white', 'bg-green-500');
+                if (btn.id === 'filterAll') {
+                    btn.classList.add('border-blue-200', 'text-blue-600', 'hover:bg-blue-50');
+                } else if (btn.id === 'filterPeminjaman') {
+                    btn.classList.add('border-blue-200', 'text-blue-600', 'hover:bg-blue-50');
+                } else if (btn.id === 'filterPengembalian') {
+                    btn.classList.add('border-green-200', 'text-green-600', 'hover:bg-green-50');
+                }
+            });
+            
+            // Highlight active button
+            if (filterType === 'all') {
+                const btn = document.getElementById('filterAll');
+                btn.classList.remove('border-blue-200', 'text-blue-600', 'hover:bg-blue-50');
+                btn.classList.add('bg-blue-500', 'text-white');
+            } else if (filterType === 'peminjaman') {
+                const btn = document.getElementById('filterPeminjaman');
+                btn.classList.remove('border-blue-200', 'text-blue-600', 'hover:bg-blue-50');
+                btn.classList.add('bg-blue-500', 'text-white');
+            } else if (filterType === 'pengembalian') {
+                const btn = document.getElementById('filterPengembalian');
+                btn.classList.remove('border-green-200', 'text-green-600', 'hover:bg-green-50');
+                btn.classList.add('bg-green-500', 'text-white');
+            }
+            
+            displayActivitiesForDate();
+        }
+
+        // Statistics Modal Functions
+        function showStatisticDetail(type) {
+            const modal = document.getElementById('statisticModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            let data = [];
+            let title = '';
+            let color = '';
+            let icon = '';
+            
+            switch(type) {
+                case 'total':
+                    data = allData;
+                    title = 'Rincian Total Peminjaman';
+                    color = 'blue';
+                    icon = 'library_books';
+                    break;
+                case 'dipinjam':
+                    data = allData.filter(item => item.status === 'Dipinjam');
+                    title = 'Rincian Buku yang Masih Dipinjam';
+                    color = 'orange';
+                    icon = 'schedule';
+                    break;
+                case 'dikembalikan':
+                    data = allData.filter(item => item.status === 'Dikembalikan');
+                    title = 'Rincian Buku yang Sudah Dikembalikan';
+                    color = 'green';
+                    icon = 'check_circle';
+                    break;
+            }
+            
+            modalTitle.innerHTML = `
+                <div class="flex items-center">
+                    <span class="material-icons text-${color}-600 mr-2">${icon}</span>
+                    ${title}
+                    <span class="ml-2 text-sm bg-${color}-100 text-${color}-800 px-2 py-1 rounded-full">${data.length} item</span>
+                </div>
+            `;
+            
+            if (data.length === 0) {
+                modalContent.innerHTML = `
+                    <div class="text-center py-12">
+                        <span class="material-icons text-6xl text-gray-300 mb-4">${icon}</span>
+                        <p class="text-gray-500 text-lg">Tidak ada data untuk ditampilkan</p>
+                    </div>
+                `;
+            } else {
+                // Group data by borrower for better organization
+                const groupedData = {};
+                data.forEach(item => {
+                    if (!groupedData[item.nama]) {
+                        groupedData[item.nama] = [];
+                    }
+                    groupedData[item.nama].push(item);
+                });
+                
+                let content = `
+                    <div class="mb-4 text-sm text-gray-600">
+                        Menampilkan ${data.length} data peminjaman dari ${Object.keys(groupedData).length} peminjam
+                    </div>
+                `;
+                
+                // Display data in cards format
+                content += '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">';
+                
+                data.forEach(item => {
+                    const statusColor = item.status === 'Dipinjam' ? 'orange' : 'green';
+                    const statusBg = item.status === 'Dipinjam' ? 'bg-orange-100 text-orange-800' : 'bg-green-100 text-green-800';
+                    
+                    content += `
+                        <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-semibold text-gray-800 text-sm line-clamp-2">${item.judul}</h4>
+                                <span class="text-xs ${statusBg} px-2 py-1 rounded-full whitespace-nowrap ml-2">
+                                    ${item.status}
+                                </span>
+                            </div>
+                            
+                            <div class="space-y-2 text-xs text-gray-600">
+                                <div class="flex items-center">
+                                    <span class="material-icons text-xs mr-2">person</span>
+                                    <span class="font-medium">${item.nama}</span>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <span class="material-icons text-xs mr-2">school</span>
+                                    <span>${item.kelas}</span>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <span class="material-icons text-xs mr-2">format_list_numbered</span>
+                                    <span>${item.jumlah} buku</span>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <span class="material-icons text-xs mr-2">calendar_today</span>
+                                    <span>Pinjam: ${formatDateDisplay(item.tanggalPinjam)}</span>
+                                </div>
+                                
+                                ${item.tanggalKembali ? `
+                                    <div class="flex items-center">
+                                        <span class="material-icons text-xs mr-2">assignment_return</span>
+                                        <span>Kembali: ${formatDateDisplay(item.tanggalKembali)}</span>
+                                    </div>
+                                ` : ''}
+                                
+                                ${item.keterangan ? `
+                                    <div class="flex items-start">
+                                        <span class="material-icons text-xs mr-2 mt-0.5">note</span>
+                                        <span class="line-clamp-2">${item.keterangan}</span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                            
+                            <div class="mt-3 pt-3 border-t border-gray-100">
+                                <span class="text-xs text-gray-400">#${item.no}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                content += '</div>';
+                modalContent.innerHTML = content;
+            }
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeStatisticModal() {
+            const modal = document.getElementById('statisticModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('statisticModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeStatisticModal();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeStatisticModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98b1d32bf2965c8a',t:'MTc1OTg4NjUyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
